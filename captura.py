@@ -46,7 +46,8 @@ PREDEFINICOES = {
     "preset": "veryfast",      # ultrafast ... medium
     "mostrar_cursor": True,
     "bitrate_audio": "192k",
-    "contagem": 3,             # segundos de contagem antes de gravar (0 = sem)
+    "contagem": 3,             # segundos de contagem antes de gravar vídeo (0 = sem)
+    "contagem_foto": 0,        # segundos de contagem antes de tirar a foto (0 = sem)
 }
 OPCOES_CONTAGEM = (0, 3, 5, 10)
 VALORES = {
@@ -127,10 +128,11 @@ def carregar_cfg():
     for chave, validos in VALORES.items():
         if cfg.get(chave) not in validos:
             cfg[chave] = PREDEFINICOES[chave]
-    try:
-        cfg["contagem"] = max(0, min(60, int(cfg.get("contagem", 3))))
-    except (TypeError, ValueError):
-        cfg["contagem"] = PREDEFINICOES["contagem"]
+    for chave in ("contagem", "contagem_foto"):
+        try:
+            cfg[chave] = max(0, min(60, int(cfg.get(chave, PREDEFINICOES[chave]))))
+        except (TypeError, ValueError):
+            cfg[chave] = PREDEFINICOES[chave]
     return cfg
 
 
@@ -502,7 +504,7 @@ class Selecao:
         self.app = app
         cfg = app.cfg
         self.modo, self.regiao, self.audio = cfg["modo"], cfg["regiao"], cfg["audio"]
-        self.contagem = cfg["contagem"]
+        self.contagens = {"foto": cfg["contagem_foto"], "video": cfg["contagem"]}
         self.pb, self.lw, self.lh, self.S = capturar_raiz()
         self.W, self.H = self.pb.get_width(), self.pb.get_height()
         self.tudo = Ret(0, 0, self.W, self.H)
@@ -546,6 +548,7 @@ class Selecao:
     def grupo_radio(self, opcoes, ativo, callback):
         caixa = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         caixa.get_style_context().add_class("linked")
+        caixa.botoes = {}
         anterior = None
         for valor, rotulo, icone, dica in opcoes:
             b = Gtk.RadioButton.new_from_widget(anterior)
@@ -564,6 +567,7 @@ class Selecao:
                 b.set_active(True)
             b.connect("toggled", lambda btn, v=valor: btn.get_active() and callback(v))
             caixa.pack_start(b, False, False, 0)
+            caixa.botoes[valor] = b
             anterior = b
         return caixa
 
@@ -593,8 +597,7 @@ class Selecao:
         linha.pack_end(fechar, False, False, 0)
         barra.pack_start(linha, False, False, 0)
 
-        # Opções só de vídeo: áudio e contagem decrescente
-        self.linha_audio = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        # Linhas de opções: áudio (só vídeo) e contagem decrescente
         rotulos = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL)
 
         def linha_opcoes(texto, grupo):
@@ -604,23 +607,25 @@ class Selecao:
             rotulos.add_widget(rot)
             caixa.pack_start(rot, False, False, 0)
             caixa.pack_start(grupo, False, False, 0)
-            self.linha_audio.pack_start(caixa, False, False, 0)
+            return caixa
 
-        linha_opcoes("Áudio:", self.grupo_radio([
+        self.linha_audio = linha_opcoes("Áudio:", self.grupo_radio([
             ("ambos", "Sistema + microfone", "audio-volume-high-symbolic", None),
             ("sistema", "Só sistema", "audio-speakers-symbolic", None),
             ("microfone", "Só microfone", "audio-input-microphone-symbolic", None),
             ("nenhum", "Sem som", "audio-volume-muted-symbolic", None),
         ], self.audio, self.on_audio))
-        opcoes = sorted(set(OPCOES_CONTAGEM) | {self.contagem})
-        linha_opcoes("Contagem:", self.grupo_radio(
-            [(n, "Não" if n == 0 else f"{n} s", None,
-              "Começar a gravar logo" if n == 0 else f"Contar {n} segundos antes de gravar")
-             for n in opcoes], self.contagem, self.on_contagem))
         self.linha_audio.set_no_show_all(True)
         for filho in self.linha_audio.get_children():
             filho.show_all()
         barra.pack_start(self.linha_audio, False, False, 0)
+
+        opcoes = sorted(set(OPCOES_CONTAGEM) | set(self.contagens.values()))
+        self.grupo_contagem = self.grupo_radio(
+            [(n, "Não" if n == 0 else f"{n} s", None,
+              "Sem contagem" if n == 0 else f"Contar {n} segundos antes de capturar")
+             for n in opcoes], self.contagens[self.modo], self.on_contagem)
+        barra.pack_start(linha_opcoes("Contagem:", self.grupo_contagem), False, False, 0)
 
         self.dica = Gtk.Label(xalign=0)
         self.dica.get_style_context().add_class("captura-dica")
@@ -641,6 +646,8 @@ class Selecao:
 
     def on_modo(self, v):
         self.modo = v
+        # cada modo tem a sua contagem (foto: 0 s, vídeo: 3 s por defeito)
+        self.grupo_contagem.botoes[self.contagens[v]].set_active(True)
         self.linha_audio.set_visible(v == "video")
         self.posicionar_barra()
         self.area.queue_draw()
@@ -657,7 +664,7 @@ class Selecao:
         self.audio = v
 
     def on_contagem(self, v):
-        self.contagem = v
+        self.contagens[self.modo] = v
 
     # ---- mostrar / fechar ----------------------------------------------
 
@@ -742,14 +749,20 @@ class Selecao:
             return
         cfg = self.app.cfg
         cfg["modo"], cfg["regiao"], cfg["audio"] = self.modo, self.regiao, self.audio
-        cfg["contagem"] = self.contagem
+        cfg["contagem"], cfg["contagem_foto"] = self.contagens["video"], self.contagens["foto"]
         guardar_cfg(cfg)
         self.fechar()
-        if self.modo == "foto":
+        if self.modo == "foto" and self.contagens["foto"] > 0:
+            # Com contagem, a foto é tirada do ecrã real no fim da contagem
+            # (permite, por exemplo, abrir um menu entretanto).
+            GLib.timeout_add(300, self.app.foto_com_contagem, r, mons, self.S,
+                             self.contagens["foto"])
+        elif self.modo == "foto":
             GLib.idle_add(self.app.guardar_foto, self.pb, r, mons)
         else:
             # Pequena pausa para a camada desaparecer antes de começar a gravar.
-            GLib.timeout_add(300, self.app.preparar_gravacao, r, self.audio, self.S, self.contagem)
+            GLib.timeout_add(300, self.app.preparar_gravacao, r, self.audio, self.S,
+                             self.contagens["video"])
 
     # ---- eventos -------------------------------------------------------
 
@@ -870,7 +883,11 @@ class Selecao:
 class Moldura:
     """Contorno vermelho à volta da área a ser gravada (fica de fora do vídeo)."""
 
-    def __init__(self, r, S, t=3):
+    VERMELHO = (0.92, 0.18, 0.18)
+    AZUL = (0.25, 0.62, 1.0)
+
+    def __init__(self, r, S, t=3, cor=VERMELHO):
+        self.cor = cor
         lx, ly, lw, lh = r.x / S, r.y / S, r.w / S, r.h / S
         partes = [(lx - t, ly - t, lw + 2 * t, t), (lx - t, ly + lh, lw + 2 * t, t),
                   (lx - t, ly, t, lh), (lx + lw, ly, t, lh)]
@@ -888,9 +905,8 @@ class Moldura:
                 pass
             self.janelas.append(win)
 
-    @staticmethod
-    def _desenhar(_w, cr):
-        cr.set_source_rgb(0.92, 0.18, 0.18)
+    def _desenhar(self, _w, cr):
+        cr.set_source_rgb(*self.cor)
         cr.paint()
         return True
 
@@ -905,11 +921,11 @@ class Contagem:
 
     LADO = 180
 
-    def __init__(self, r, S, segundos, ao_terminar, ao_cancelar):
+    def __init__(self, r, S, segundos, ao_terminar, ao_cancelar, cor=(0.92, 0.2, 0.2)):
+        self.cor = cor
         self.total = self.restante = segundos
         self.ao_terminar, self.ao_cancelar = ao_terminar, ao_cancelar
         self.terminada = False
-        self.tentativas = 0
         self.inicio = time.monotonic()
 
         self.win = Gtk.Window(type=Gtk.WindowType.POPUP)
@@ -925,22 +941,12 @@ class Contagem:
         self.win.set_default_size(lado, lado)
         self.win.move(round(cx - lado / 2), round(cy - lado / 2))
         self.win.connect("draw", self.desenhar)
-        self.win.connect("key-press-event", self.on_tecla)
+        # Não agarra o teclado nem o rato: assim é possível abrir menus durante
+        # a contagem. Cancela-se clicando no círculo ou com Shift+Win+S.
+        self.win.add_events(Gdk.EventMask.BUTTON_PRESS_MASK)
+        self.win.connect("button-press-event", lambda *_: self.cancelar() or True)
         self.win.show()
-        GLib.timeout_add(20, self.agarrar)
         self.animacao = GLib.timeout_add(50, self.animar)
-
-    def agarrar(self):
-        """Agarra o teclado para receber o Esc."""
-        if self.terminada:
-            return False
-        seat = Gdk.Display.get_default().get_default_seat()
-        estado = seat.grab(self.win.get_window(), Gdk.SeatCapabilities.KEYBOARD,
-                           False, None, None, None, None)
-        if estado == Gdk.GrabStatus.SUCCESS:
-            return False
-        self.tentativas += 1
-        return self.tentativas < 50
 
     def animar(self):
         if self.terminada:
@@ -953,11 +959,6 @@ class Contagem:
         self.win.queue_draw()
         return True
 
-    def on_tecla(self, _w, ev):
-        if ev.keyval == Gdk.KEY_Escape:
-            self.cancelar()
-        return True
-
     def cancelar(self):
         self.terminar(cancelada=True)
 
@@ -965,7 +966,6 @@ class Contagem:
         if self.terminada:
             return
         self.terminada = True
-        Gdk.Display.get_default().get_default_seat().ungrab()
         self.win.destroy()
         Gdk.Display.get_default().flush()
         if cancelada:
@@ -996,7 +996,7 @@ class Contagem:
         cr.set_source_rgba(1, 1, 1, 0.12)
         cr.arc(c, c, c - 14, 0, 2 * math.pi)
         cr.stroke()
-        cr.set_source_rgb(0.92, 0.2, 0.2)
+        cr.set_source_rgb(*self.cor)
         cr.arc(c, c, c - 14, -math.pi / 2, -math.pi / 2 + 2 * math.pi * fracao)
         cr.stroke()
         # número
@@ -1010,10 +1010,10 @@ class Contagem:
         # dica
         cr.set_source_rgba(1, 1, 1, 0.7)
         cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
-        cr.set_font_size(12)
-        dica = "Esc para cancelar"
+        cr.set_font_size(11)
+        dica = "Clique para cancelar"
         ext = cr.text_extents(dica)
-        cr.move_to(c - ext.width / 2 - ext.x_bearing, c + 48)
+        cr.move_to(c - ext.width / 2 - ext.x_bearing, c + 44)
         cr.show_text(dica)
         return True
 
@@ -1179,6 +1179,7 @@ class App:
         self.gravador = None
         self.contagem = None
         self.moldura = None
+        self.a_fotografar = False
         self.largura_total, self.altura_total = 0, 0
         self._raiz = Gdk.get_default_root_window()
 
@@ -1230,7 +1231,44 @@ class App:
             self.iniciar_gravacao(r, audio, S)
         return False
 
+    def foto_com_contagem(self, r, mons, S, segundos):
+        pb_w = round(self._raiz.get_width() * S)
+        pb_h = round(self._raiz.get_height() * S)
+        self.moldura = None
+        if r.w < pb_w or r.h < pb_h:
+            self.moldura = Moldura(r, S, cor=Moldura.AZUL)
+        PID_FILE.write_text(str(os.getpid()))  # Shift+Win+S outra vez cancela
+        for sig in (signal.SIGUSR1, signal.SIGTERM, signal.SIGINT):
+            GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, sig, self._sinal)
+        self.contagem = Contagem(r, S, segundos,
+                                 lambda: self._fotografar_agora(r, mons),
+                                 self.cancelar_contagem, cor=Moldura.AZUL)
+        return False
+
+    def _fotografar_agora(self, r, mons):
+        self.contagem = None
+        self.a_fotografar = True
+        if self.moldura:
+            self.moldura.destruir()
+            self.moldura = None
+        while Gtk.events_pending():
+            Gtk.main_iteration()
+        Gdk.Display.get_default().sync()
+        try:
+            PID_FILE.unlink()
+        except OSError:
+            pass
+        try:
+            pb, _lw, _lh, _S = capturar_raiz()
+        except Exception as e:
+            notificar("Captura — erro", str(e))
+            Gtk.main_quit()
+            return False
+        return self.guardar_foto(pb, r, mons)
+
     def _sinal(self):
+        if self.a_fotografar:
+            return True
         if self.gravador is not None:
             self.gravador.parar()
         elif self.contagem is not None:

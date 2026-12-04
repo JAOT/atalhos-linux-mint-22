@@ -39,17 +39,18 @@ Prima **Shift + Win + S**. O ecrã fica congelado e escurecido, com uma barra no
 | **Ecrã** | Clique num ecrã. **Ctrl+clique** junta vários ecrãs e **Enter** confirma |
 | **Todos os ecrãs** | Clique ou Enter. Todos os monitores ficam lado a lado, sem cortes |
 | **Áudio** (só em vídeo) | Sistema + microfone · Só sistema · Só microfone · Sem som |
-| **Contagem** (só em vídeo) | Não · 3 s · 5 s · 10 s antes de começar a gravar |
+| **Contagem** | Não · 3 s · 5 s · 10 s antes de capturar. Foto e vídeo têm valores próprios |
 
 **Esc** ou o botão direito do rato cancelam. A aplicação lembra-se das últimas opções.
 
 ### Fotografias
 - São gravadas em `~/Imagens/Capturas de ecrã/` como PNG.
+- Com **contagem** (desligada por defeito), a foto é tirada do ecrã real no fim da contagem. Assim pode, por exemplo, abrir um menu entretanto. Para cancelar, clique no círculo ou prima Shift + Win + S.
 - São **copiadas para a área de transferência**: basta colar com Ctrl+V.
 - Aparece uma notificação com a miniatura. Clicar abre a imagem no visualizador pré-definido; o botão «Mostrar na pasta» abre o gestor de ficheiros.
 
 ### Vídeos
-- Antes de gravar aparece uma contagem decrescente (3 s por defeito) no centro da área, que não fica no vídeo. **Esc** ou **Shift + Win + S** cancelam.
+- Antes de gravar aparece uma contagem decrescente (3 s por defeito) no centro da área, que não fica no vídeo. Para cancelar, **clique no círculo** ou prima **Shift + Win + S**.
 - A área gravada fica com um contorno vermelho, que não aparece no vídeo. No painel surge um ícone vermelho com o tempo decorrido.
 - **Para parar:** prima **Shift + Win + S** outra vez, ou clique no ícone do painel. No menu do botão direito desse ícone também pode cancelar.
 - São gravados em `~/Vídeos/Capturas de ecrã/` como MP4 (vídeo H.264, áudio AAC).
@@ -79,7 +80,8 @@ O ficheiro `~/.config/captura/config.json` é criado na primeira utilização:
 | `preset` | `"veryfast"` | Velocidade do codificador. Use `"ultrafast"` em computadores mais lentos |
 | `mostrar_cursor` | `true` | Mostrar o cursor do rato no vídeo |
 | `bitrate_audio` | `"192k"` | Qualidade do áudio |
-| `contagem` | `3` | Segundos de contagem antes de gravar (`0` = sem contagem) |
+| `contagem` | `3` | Segundos de contagem antes de gravar vídeo (`0` = sem contagem) |
+| `contagem_foto` | `0` | Segundos de contagem antes de tirar a foto (`0` = sem contagem) |
 
 ## Notas
 
