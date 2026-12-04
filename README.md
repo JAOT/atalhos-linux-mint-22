@@ -4,10 +4,18 @@ Ferramenta de capturas e gravações de ecrã para o Linux Mint (Cinnamon), ao e
 
 ## Instalação
 
-Extraia a pasta, abra um terminal dentro dela e execute:
+```bash
+git clone https://github.com/JAOT/captura.git
+```
 
 ```bash
-./instalar.sh
+cd captura && ./instalar.sh
+```
+
+Para atualizar mais tarde, dentro da pasta `captura`:
+
+```bash
+git pull && ./instalar.sh
 ```
 
 O instalador:
@@ -76,3 +84,7 @@ O ficheiro `~/.config/captura/config.json` é criado na primeira utilização:
 - Se os monitores tiverem alturas diferentes, a imagem de vários ecrãs é um retângulo, e a zona onde um monitor não tem píxeis fica a **preto**.
 - O som do sistema é a saída de áudio pré-definida e o microfone é a entrada pré-definida. Ambos se mudam em Definições do Sistema → Som.
 - Se uma gravação falhar, o registo do ffmpeg fica em `~/.cache/captura/ffmpeg.log`.
+
+## Licença
+
+Domínio público ([Unlicense](LICENSE)): pode usar, copiar, modificar e distribuir livremente, para qualquer fim.
