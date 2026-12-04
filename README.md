@@ -39,6 +39,7 @@ Prima **Shift + Win + S**. O ecrã fica congelado e escurecido, com uma barra no
 | **Ecrã** | Clique num ecrã. **Ctrl+clique** junta vários ecrãs e **Enter** confirma |
 | **Todos os ecrãs** | Clique ou Enter. Todos os monitores ficam lado a lado, sem cortes |
 | **Áudio** (só em vídeo) | Sistema + microfone · Só sistema · Só microfone · Sem som |
+| **Contagem** (só em vídeo) | Não · 3 s · 5 s · 10 s antes de começar a gravar |
 
 **Esc** ou o botão direito do rato cancelam. A aplicação lembra-se das últimas opções.
 
@@ -48,6 +49,7 @@ Prima **Shift + Win + S**. O ecrã fica congelado e escurecido, com uma barra no
 - Aparece uma notificação com a miniatura. Clicar abre a imagem no visualizador pré-definido; o botão «Mostrar na pasta» abre o gestor de ficheiros.
 
 ### Vídeos
+- Antes de gravar aparece uma contagem decrescente (3 s por defeito) no centro da área, que não fica no vídeo. **Esc** ou **Shift + Win + S** cancelam.
 - A área gravada fica com um contorno vermelho, que não aparece no vídeo. No painel surge um ícone vermelho com o tempo decorrido.
 - **Para parar:** prima **Shift + Win + S** outra vez, ou clique no ícone do painel. No menu do botão direito desse ícone também pode cancelar.
 - São gravados em `~/Vídeos/Capturas de ecrã/` como MP4 (vídeo H.264, áudio AAC).
@@ -77,6 +79,7 @@ O ficheiro `~/.config/captura/config.json` é criado na primeira utilização:
 | `preset` | `"veryfast"` | Velocidade do codificador. Use `"ultrafast"` em computadores mais lentos |
 | `mostrar_cursor` | `true` | Mostrar o cursor do rato no vídeo |
 | `bitrate_audio` | `"192k"` | Qualidade do áudio |
+| `contagem` | `3` | Segundos de contagem antes de gravar (`0` = sem contagem) |
 
 ## Notas
 
