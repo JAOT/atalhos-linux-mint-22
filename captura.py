@@ -390,6 +390,11 @@ CSS = b"""
 .captura-barra button.flat:hover { border-color: transparent; }
 .captura-barra button.flat { background-color: transparent; }
 .captura-barra separator { background-color: rgba(255, 255, 255, 0.2); }
+.captura-barra button:disabled { background-color: rgba(255, 255, 255, 0.03); }
+.captura-barra button:disabled label,
+.captura-barra button:disabled image,
+.captura-barra label:disabled { color: rgba(230, 230, 230, 0.35); }
+.captura-barra button:checked:disabled { background-color: rgba(47, 127, 214, 0.35); }
 """
 
 
@@ -615,9 +620,7 @@ class Selecao:
             ("microfone", "Só microfone", "audio-input-microphone-symbolic", None),
             ("nenhum", "Sem som", "audio-volume-muted-symbolic", None),
         ], self.audio, self.on_audio))
-        self.linha_audio.set_no_show_all(True)
-        for filho in self.linha_audio.get_children():
-            filho.show_all()
+        self.linha_audio.set_tooltip_text("O áudio só se aplica aos vídeos")
         barra.pack_start(self.linha_audio, False, False, 0)
 
         opcoes = sorted(set(OPCOES_CONTAGEM) | set(self.contagens.values()))
@@ -636,20 +639,37 @@ class Selecao:
     def atualizar_dica(self):
         self.dica.set_text(self.DICAS[self.regiao] + "   ·   Esc para cancelar")
 
-    def posicionar_barra(self):
+    def posicionar_barra(self, *_):
+        """Centra a barra no topo do ecrã principal.
+
+        Usa a largura real da barra depois de desenhada (a estimativa inicial
+        pode diferir conforme o tema) e volta a centrar sempre que ela muda.
+        """
         d = Gdk.Display.get_default()
-        mon = d.get_monitor_at_point(int(self.px / self.S), int(self.py / self.S)) or d.get_monitor(0)
+        mon = d.get_primary_monitor() or d.get_monitor(0)
         g = mon.get_geometry()
-        _, natural = self.barra.get_preferred_width()
-        self.barra.set_margin_start(max(0, int(g.x + (g.width - natural) / 2)))
-        self.barra.set_margin_top(max(0, g.y + 20))
+        largura = self.barra.get_allocated_width()
+        if largura <= 1:  # ainda não foi desenhada: usa a estimativa
+            _, natural = self.barra.get_preferred_width()
+            largura = natural - self.barra.get_margin_start() - self.barra.get_margin_end()
+        x = max(g.x, int(g.x + (g.width - largura) / 2))
+        y = g.y + 20
+        if self.barra.get_margin_start() != x:
+            self.barra.set_margin_start(x)
+        if self.barra.get_margin_top() != y:
+            self.barra.set_margin_top(y)
+        return False
+
+    def _barra_redimensionada(self, _w, alocacao):
+        if alocacao.width != getattr(self, "_largura_barra", None):
+            self._largura_barra = alocacao.width
+            GLib.idle_add(self.posicionar_barra)
 
     def on_modo(self, v):
         self.modo = v
         # cada modo tem a sua contagem (foto: 0 s, vídeo: 3 s por defeito)
         self.grupo_contagem.botoes[self.contagens[v]].set_active(True)
-        self.linha_audio.set_visible(v == "video")
-        self.posicionar_barra()
+        self.linha_audio.set_sensitive(v == "video")
         self.area.queue_draw()
 
     def on_regiao(self, v):
@@ -657,7 +677,6 @@ class Selecao:
         self.inicio = self.sel = None
         self.mons_sel = []
         self.atualizar_dica()
-        self.posicionar_barra()
         self.area.queue_draw()
 
     def on_audio(self, v):
@@ -670,8 +689,9 @@ class Selecao:
 
     def mostrar(self):
         self.win.show_all()
-        self.linha_audio.set_visible(self.modo == "video")
+        self.linha_audio.set_sensitive(self.modo == "video")
         self.posicionar_barra()
+        self.barra.connect("size-allocate", self._barra_redimensionada)
         gw = self.win.get_window()
         if gw:
             gw.set_cursor(Gdk.Cursor.new_from_name(Gdk.Display.get_default(), "crosshair"))

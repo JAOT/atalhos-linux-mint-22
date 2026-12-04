@@ -29,7 +29,7 @@ Para remover: `./desinstalar.sh`. As capturas já feitas não são apagadas.
 
 ## Utilização
 
-Prima **Shift + Win + S**. O ecrã fica congelado e escurecido, com uma barra no topo:
+Prima **Shift + Win + S**. O ecrã fica congelado e escurecido, com uma barra no topo do ecrã principal:
 
 | Opção | O que faz |
 |---|---|
@@ -38,7 +38,7 @@ Prima **Shift + Win + S**. O ecrã fica congelado e escurecido, com uma barra no
 | **Janela** | Clique numa janela |
 | **Ecrã** | Clique num ecrã. **Ctrl+clique** junta vários ecrãs e **Enter** confirma |
 | **Todos os ecrãs** | Clique ou Enter. Todos os monitores ficam lado a lado, sem cortes |
-| **Áudio** (só em vídeo) | Sistema + microfone · Só sistema · Só microfone · Sem som |
+| **Áudio** (só em vídeo; fica esbatido em foto) | Sistema + microfone · Só sistema · Só microfone · Sem som |
 | **Contagem** | Não · 3 s · 5 s · 10 s antes de capturar. Foto e vídeo têm valores próprios |
 
 **Esc** ou o botão direito do rato cancelam. A aplicação lembra-se das últimas opções.
