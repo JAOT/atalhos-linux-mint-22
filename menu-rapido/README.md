@@ -9,11 +9,11 @@ Faz parte dos [Atalhos de teclado](../README.md).
 ## Instalação
 
 ```bash
-git clone https://github.com/JAOT/atalhos.git
+git clone https://github.com/JAOT/atalhos-linux-mint-22.git
 ```
 
 ```bash
-cd atalhos/menu-rapido && ./instalar.sh
+cd atalhos-linux-mint-22/menu-rapido && ./instalar.sh
 ```
 
 O instalador instala as dependências (bibliotecas GTK, já presentes no Mint), copia o programa para `~/.local/bin/menu-rapido` e regista os atalhos **Win+X** e **Win+R** no Cinnamon (Definições do Sistema → Teclado → Atalhos → Atalhos personalizados).
@@ -22,7 +22,7 @@ Se os atalhos não responderem logo, recarregue o Cinnamon com **Ctrl+Alt+Esc**.
 
 Outros atalhos: `ATALHO_MENU='<Primary><Alt>x' ATALHO_EXECUTAR='' ./instalar.sh`. Um atalho vazio não é registado.
 
-Para atualizar, dentro da pasta `atalhos/menu-rapido`: `git pull && ./instalar.sh`. Para remover: `./desinstalar.sh`.
+Para atualizar, dentro da pasta `atalhos-linux-mint-22/menu-rapido`: `git pull && ./instalar.sh`. Para remover: `./desinstalar.sh`.
 
 ## O menu (Win+X)
 

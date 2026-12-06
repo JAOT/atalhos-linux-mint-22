@@ -1,4 +1,4 @@
-# Atalhos de teclado para Linux Mint
+# Atalhos de teclado para Linux Mint 22
 
 Pequenas ferramentas para o Linux Mint (Cinnamon) que trazem atalhos de teclado conhecidos do Windows. Cada ferramenta está numa pasta própria e pode ser instalada sozinha.
 
@@ -13,11 +13,11 @@ Pequenas ferramentas para o Linux Mint (Cinnamon) que trazem atalhos de teclado 
 ## Instalação
 
 ```bash
-git clone https://github.com/JAOT/atalhos.git
+git clone https://github.com/JAOT/atalhos-linux-mint-22.git
 ```
 
 ```bash
-cd atalhos && ./instalar.sh
+cd atalhos-linux-mint-22 && ./instalar.sh
 ```
 
 Isto instala todas as ferramentas e regista os respetivos atalhos. Pede a palavra-passe para instalar as dependências.
@@ -34,7 +34,7 @@ Se os atalhos não responderem logo, recarregue o Cinnamon com **Ctrl+Alt+Esc**.
 
 ## Atualizar
 
-Dentro da pasta `atalhos`:
+Dentro da pasta `atalhos-linux-mint-22`:
 
 ```bash
 git pull && ./instalar.sh
@@ -48,7 +48,7 @@ git pull && ./instalar.sh
 
 Remove todas as ferramentas e os atalhos. Para remover só algumas, indique as pastas: `./desinstalar.sh menu-rapido`. As capturas e gravações já feitas nunca são apagadas.
 
-Depois de instalar, a pasta `atalhos` pode ser apagada: os programas ficam em `~/.local/bin`. Para remover mais tarde, volte a clonar o repositório e corra `./desinstalar.sh`.
+Depois de instalar, a pasta `atalhos-linux-mint-22` pode ser apagada: os programas ficam em `~/.local/bin`. Para remover mais tarde, volte a clonar o repositório e corra `./desinstalar.sh`.
 
 ## Requisitos
 

@@ -9,14 +9,14 @@ Faz parte dos [Atalhos de teclado](../README.md).
 ## Instalação
 
 ```bash
-git clone https://github.com/JAOT/atalhos.git
+git clone https://github.com/JAOT/atalhos-linux-mint-22.git
 ```
 
 ```bash
-cd atalhos/captura && ./instalar.sh
+cd atalhos-linux-mint-22/captura && ./instalar.sh
 ```
 
-Para atualizar mais tarde, dentro da pasta `atalhos/captura`:
+Para atualizar mais tarde, dentro da pasta `atalhos-linux-mint-22/captura`:
 
 ```bash
 git pull && ./instalar.sh
