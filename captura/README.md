@@ -2,17 +2,19 @@
 
 Ferramenta de capturas e gravações de ecrã para o Linux Mint (Cinnamon), ao estilo do Windows.
 
+Faz parte dos [Atalhos de teclado](../README.md).
+
 ## Instalação
 
 ```bash
-git clone https://github.com/JAOT/captura.git
+git clone https://github.com/JAOT/atalhos.git
 ```
 
 ```bash
-cd captura && ./instalar.sh
+cd atalhos/captura && ./instalar.sh
 ```
 
-Para atualizar mais tarde, dentro da pasta `captura`:
+Para atualizar mais tarde, dentro da pasta `atalhos/captura`:
 
 ```bash
 git pull && ./instalar.sh
@@ -92,4 +94,4 @@ O ficheiro `~/.config/captura/config.json` é criado na primeira utilização:
 
 ## Licença
 
-Domínio público ([Unlicense](LICENSE)): pode usar, copiar, modificar e distribuir livremente, para qualquer fim.
+Domínio público ([Unlicense](../LICENSE)): pode usar, copiar, modificar e distribuir livremente, para qualquer fim.

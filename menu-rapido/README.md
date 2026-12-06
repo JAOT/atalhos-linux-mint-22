@@ -2,14 +2,16 @@
 
 Menu de acesso rápido ao estilo do **Win+X** do Windows, para o Linux Mint (Cinnamon), com a janela **Executar** do **Win+R** incluída.
 
+Faz parte dos [Atalhos de teclado](../README.md).
+
 ## Instalação
 
 ```bash
-git clone https://github.com/JAOT/menu-rapido.git
+git clone https://github.com/JAOT/atalhos.git
 ```
 
 ```bash
-cd menu-rapido && ./instalar.sh
+cd atalhos/menu-rapido && ./instalar.sh
 ```
 
 O instalador instala as dependências (bibliotecas GTK, já presentes no Mint), copia o programa para `~/.local/bin/menu-rapido` e regista os atalhos **Win+X** e **Win+R** no Cinnamon (Definições do Sistema → Teclado → Atalhos → Atalhos personalizados).
@@ -18,7 +20,7 @@ Se os atalhos não responderem logo, recarregue o Cinnamon com **Ctrl+Alt+Esc**.
 
 Outros atalhos: `ATALHO_MENU='<Primary><Alt>x' ATALHO_EXECUTAR='' ./instalar.sh`. Um atalho vazio não é registado.
 
-Para atualizar: `git pull && ./instalar.sh`. Para remover: `./desinstalar.sh`.
+Para atualizar, dentro da pasta `atalhos/menu-rapido`: `git pull && ./instalar.sh`. Para remover: `./desinstalar.sh`.
 
 ## O menu (Win+X)
 
@@ -61,4 +63,4 @@ Escreva o nome de um programa (`gedit`, `firefox`…), uma pasta (`~/Imagens`, `
 
 ## Licença
 
-Domínio público ([Unlicense](LICENSE)): pode usar, copiar, modificar e distribuir livremente, para qualquer fim.
+Domínio público ([Unlicense](../LICENSE)): pode usar, copiar, modificar e distribuir livremente, para qualquer fim.
