@@ -4,7 +4,7 @@ Menu de acesso rápido ao estilo do **Win+X** do Windows, para o Linux Mint (Cin
 
 Faz parte dos [Atalhos de teclado](../README.md).
 
-![Menu rápido aberto no canto inferior esquerdo, com o submenu «Encerrar ou terminar sessão»](imagens/menu.png)
+![Menu rápido aberto no canto inferior esquerdo, com «Gestor de tarefas» selecionado pelo teclado e as letras de atalho sublinhadas](imagens/menu.png)
 
 ## Instalação
 
@@ -52,9 +52,13 @@ Entradas cujo programa não esteja instalado não aparecem.
 
 **Rato:** passar por cima de «Encerrar ou terminar sessão» abre o submenu ao lado.
 
+![Submenu «Encerrar ou terminar sessão» aberto ao lado do menu](imagens/submenu.png)
+
 Terminar sessão, reiniciar e encerrar pedem confirmação, como no resto do Cinnamon.
 
 ## Executar (Win+R)
+
+![Janela Executar com um endereço escrito](imagens/executar.png)
 
 Escreva o nome de um programa (`gedit`, `firefox`…), uma pasta (`~/Imagens`, `/etc`), um documento ou um endereço (`www.linuxmint.com`) e prima Enter. Se o programa ou a pasta não existir, aparece um aviso e a janela continua aberta.
 
