@@ -4,6 +4,8 @@ Ferramenta de capturas e gravações de ecrã para o Linux Mint (Cinnamon), ao e
 
 Faz parte dos [Atalhos de teclado](../README.md).
 
+![Seleção de uma área em modo Foto, com a barra de opções no topo](imagens/foto-retangulo.png)
+
 ## Instalação
 
 ```bash
@@ -52,8 +54,14 @@ Prima **Shift + Win + S**. O ecrã fica congelado e escurecido, com uma barra no
 - Aparece uma notificação com a miniatura. Clicar abre a imagem no visualizador pré-definido; o botão «Mostrar na pasta» abre o gestor de ficheiros.
 
 ### Vídeos
+
+![Modo Vídeo: a janela debaixo do cursor fica realçada a vermelho e a barra mostra as opções de áudio e contagem](imagens/video-janela.png)
+
 - Antes de gravar aparece uma contagem decrescente (3 s por defeito) no centro da área, que não fica no vídeo. Para cancelar, **clique no círculo** ou prima **Shift + Win + S**.
 - A área gravada fica com um contorno vermelho, que não aparece no vídeo. No painel surge um ícone vermelho com o tempo decorrido.
+
+![Contagem decrescente no centro da área, antes de começar a gravar](imagens/contagem.png)
+
 - **Para parar:** prima **Shift + Win + S** outra vez, ou clique no ícone do painel. No menu do botão direito desse ícone também pode cancelar.
 - São gravados em `~/Vídeos/Capturas de ecrã/` como MP4 (vídeo H.264, áudio AAC).
 - Por defeito o áudio junta o som do sistema e o microfone. A notificação mostra uma miniatura e, ao clicar, abre o vídeo no leitor pré-definido.

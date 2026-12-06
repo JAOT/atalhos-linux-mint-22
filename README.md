@@ -8,6 +8,8 @@ Pequenas ferramentas para o Linux Mint (Cinnamon) que trazem atalhos de teclado 
 | **Win + X** | [Menu rápido](menu-rapido/README.md) | Menu de acesso rápido: definições, terminal, gestor de tarefas, discos, rede, encerrar ou terminar sessão… |
 | **Win + R** | [Menu rápido](menu-rapido/README.md) | Janela «Executar»: abre um programa, pasta, documento ou endereço |
 
+![Captura: seleção de uma área com a barra de opções](captura/imagens/foto-retangulo.png)
+
 ## Instalação
 
 ```bash

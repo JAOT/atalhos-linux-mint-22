@@ -4,6 +4,8 @@ Menu de acesso rápido ao estilo do **Win+X** do Windows, para o Linux Mint (Cin
 
 Faz parte dos [Atalhos de teclado](../README.md).
 
+![Menu rápido aberto no canto inferior esquerdo, com o submenu «Encerrar ou terminar sessão»](imagens/menu.png)
+
 ## Instalação
 
 ```bash
