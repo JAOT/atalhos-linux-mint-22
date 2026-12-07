@@ -17,7 +17,35 @@ Pequenas ferramentas para o Linux Mint (Cinnamon) que trazem atalhos de teclado 
 | **Win + R** | [Menu rápido](menu-rapido/README.md) | Janela «Executar»: abre um programa, pasta, documento ou endereço |
 | **F1–F6, F11** | [Inversão da tecla Fn](inversao-tecla-fn/README.md) | No teclado HP 720, as teclas F funcionam sem Fn; as funções multimédia passam para Fn + tecla |
 
-![Captura: seleção de uma área com a barra de opções](captura/imagens/foto-retangulo.png)
+## Imagens
+
+### Captura
+
+![Seleção de uma área em modo Foto, com a barra de opções no topo](captura/imagens/foto-retangulo.png)
+
+*Seleção de uma área em modo Foto, com a barra de opções no topo*
+
+![Modo Vídeo: a janela debaixo do cursor fica realçada a vermelho e a barra mostra as opções de áudio e contagem](captura/imagens/video-janela.png)
+
+*Modo Vídeo: a janela debaixo do cursor fica realçada a vermelho e a barra mostra as opções de áudio e contagem*
+
+![Contagem decrescente no centro da área, antes de começar a gravar](captura/imagens/contagem.png)
+
+*Contagem decrescente no centro da área, antes de começar a gravar*
+
+### Menu rápido
+
+![Menu rápido (Win+X) aberto no canto inferior esquerdo, com «Gestor de tarefas» selecionado e as letras de atalho sublinhadas](menu-rapido/imagens/menu.png)
+
+*Menu rápido (Win+X) aberto no canto inferior esquerdo, com «Gestor de tarefas» selecionado e as letras de atalho sublinhadas*
+
+![Submenu «Encerrar ou terminar sessão» aberto ao lado do menu](menu-rapido/imagens/submenu.png)
+
+*Submenu «Encerrar ou terminar sessão» aberto ao lado do menu*
+
+![Janela Executar (Win+R) com um endereço escrito](menu-rapido/imagens/executar.png)
+
+*Janela Executar (Win+R) com um endereço escrito*
 
 ## Instalação
 
