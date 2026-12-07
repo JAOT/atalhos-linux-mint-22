@@ -1,6 +1,6 @@
-# Inversão da função da tecla Fn — teclado HP 655
+# Inversão da função da tecla Fn — teclado HP 720
 
-O teclado do conjunto sem fios **HP 655** (part number **9T5A9AA**, recetor «HP Unifying Dongle» `03f0:964a`) liga sempre com as teclas F1–F12 nas funções multimédia. Para usar F2, F4, F5… é preciso carregar em **Fn** ou ligar o Fn Lock de cada vez que o teclado liga.
+O teclado do conjunto sem fios **HP 720** (part number **9T5A9AA**, recetor «HP Unifying Dongle» `03f0:964a`) liga sempre com as teclas F1–F12 nas funções multimédia. Para usar F2, F4, F5… é preciso carregar em **Fn** ou ligar o Fn Lock de cada vez que o teclado liga.
 
 Esta ferramenta inverte isso nas teclas que o permitem:
 
@@ -26,7 +26,7 @@ git clone https://github.com/JAOT/atalhos-linux-mint-22.git
 cd atalhos-linux-mint-22/inversao-tecla-fn && ./instalar.sh
 ```
 
-O instalador copia a regra para `/etc/udev/hwdb.d/90-hp-655-fkeys.hwdb` e aplica-a logo, sem reiniciar. Pede a palavra-passe. A regra mantém-se depois de reiniciar o computador ou de desligar o teclado, e não há nenhum programa a correr. Só afeta este teclado.
+O instalador copia a regra para `/etc/udev/hwdb.d/90-hp-720-fkeys.hwdb` e aplica-a logo, sem reiniciar. Pede a palavra-passe. A regra mantém-se depois de reiniciar o computador ou de desligar o teclado, e não há nenhum programa a correr. Só afeta este teclado.
 
 Para remover: `./desinstalar.sh`.
 

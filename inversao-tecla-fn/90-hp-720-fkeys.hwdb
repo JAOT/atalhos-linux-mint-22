@@ -1,4 +1,4 @@
-# HP 655 (9T5A9AA), HP Unifying Dongle 03f0:964a
+# HP 720 (9T5A9AA), HP Unifying Dongle 03f0:964a
 # Troca F1-F6 e F11: sem FN dão F-keys, com FN dão multimédia.
 evdev:input:b0003v03F0p964A*
  KEYBOARD_KEY_c00e2=f1

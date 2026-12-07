@@ -2,12 +2,20 @@
 
 Pequenas ferramentas para o Linux Mint (Cinnamon) que trazem atalhos de teclado conhecidos do Windows. Cada ferramenta está numa pasta própria e pode ser instalada sozinha.
 
+## Ferramentas
+
+- **[Captura](captura/README.md)**: funcionalidade de captura de ecrã igual à do Windows (Shift+Win+S).
+- **[Menu rápido](menu-rapido/README.md)**: menu Win+X e janela Executar (Win+R) semelhantes aos do Windows.
+- **[Inversão da tecla Fn](inversao-tecla-fn/README.md)**: inversão do comportamento da tecla Fn no teclado HP 720, para as teclas F funcionarem sem carregar em Fn.
+
+## Atalhos
+
 | Atalho | Ferramenta | O que faz |
 |---|---|---|
 | **Shift + Win + S** | [Captura](captura/README.md) | Fotografa ou grava parte do ecrã, uma janela, um ecrã ou todos os ecrãs lado a lado. Fotos em PNG (copiadas para a área de transferência) e vídeos em MP4 com som |
 | **Win + X** | [Menu rápido](menu-rapido/README.md) | Menu de acesso rápido: definições, terminal, gestor de tarefas, discos, rede, encerrar ou terminar sessão… |
 | **Win + R** | [Menu rápido](menu-rapido/README.md) | Janela «Executar»: abre um programa, pasta, documento ou endereço |
-| **F1–F6, F11** | [Inversão da tecla Fn](inversao-tecla-fn/README.md) | No teclado HP 655, as teclas F funcionam sem Fn; as funções multimédia passam para Fn + tecla |
+| **F1–F6, F11** | [Inversão da tecla Fn](inversao-tecla-fn/README.md) | No teclado HP 720, as teclas F funcionam sem Fn; as funções multimédia passam para Fn + tecla |
 
 ![Captura: seleção de uma área com a barra de opções](captura/imagens/foto-retangulo.png)
 
