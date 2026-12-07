@@ -1,0 +1,17 @@
+# HP 655 (9T5A9AA), HP Unifying Dongle 03f0:964a
+# Troca F1-F6 e F11: sem FN dão F-keys, com FN dão multimédia.
+evdev:input:b0003v03F0p964A*
+ KEYBOARD_KEY_c00e2=f1
+ KEYBOARD_KEY_c00ea=f2
+ KEYBOARD_KEY_c00e9=f3
+ KEYBOARD_KEY_c00b6=f4
+ KEYBOARD_KEY_c00cd=f5
+ KEYBOARD_KEY_c00b5=f6
+ KEYBOARD_KEY_c0221=f11
+ KEYBOARD_KEY_7003a=mute
+ KEYBOARD_KEY_7003b=volumedown
+ KEYBOARD_KEY_7003c=volumeup
+ KEYBOARD_KEY_7003d=previoussong
+ KEYBOARD_KEY_7003e=playpause
+ KEYBOARD_KEY_7003f=nextsong
+ KEYBOARD_KEY_70044=search
