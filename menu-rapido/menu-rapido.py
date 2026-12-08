@@ -142,15 +142,26 @@ def entradas_principais():
     ]
 
 
+def pedir_ao_gestor_de_sessao(metodo, alternativa):
+    """Pede ao gestor de sessão do Cinnamon para reiniciar/encerrar sem mostrar
+    o diálogo de confirmação (métodos RequestReboot / RequestShutdown). As
+    aplicações são fechadas de forma ordenada, como depois do diálogo. Se o
+    gestor de sessão não responder, usa o systemctl."""
+    chamada = ("gdbus call --session --dest org.gnome.SessionManager "
+               "--object-path /org/gnome/SessionManager "
+               f"--method org.gnome.SessionManager.{metodo}")
+    return ["sh", "-c", f"{chamada} >/dev/null 2>&1 || systemctl {alternativa}"]
+
+
 def entradas_energia():
     return [
         ("_Bloquear o ecrã", "system-lock-screen-symbolic",
          primeiro(["cinnamon-screensaver-command", "--lock"], ["xdg-screensaver", "lock"]), None),
         ("_Terminar sessão", "system-log-out-symbolic",
-         primeiro(["cinnamon-session-quit", "--logout"]), None),
+         primeiro(["cinnamon-session-quit", "--logout", "--no-prompt"]), None),
         ("_Suspender", "weather-clear-night-symbolic", primeiro(["systemctl", "suspend"]), None),
-        ("_Reiniciar", "system-reboot-symbolic", primeiro(["cinnamon-session-quit", "--reboot"]), None),
-        ("_Encerrar", "system-shutdown-symbolic", primeiro(["cinnamon-session-quit", "--power-off"]), None),
+        ("_Reiniciar", "system-reboot-symbolic", pedir_ao_gestor_de_sessao("RequestReboot", "reboot"), None),
+        ("_Encerrar", "system-shutdown-symbolic", pedir_ao_gestor_de_sessao("RequestShutdown", "poweroff"), None),
     ]
 
 

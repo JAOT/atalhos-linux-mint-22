@@ -54,7 +54,7 @@ Entradas cujo programa não esteja instalado não aparecem.
 
 ![Submenu «Encerrar ou terminar sessão» aberto ao lado do menu](imagens/submenu.png)
 
-Terminar sessão, reiniciar e encerrar pedem confirmação, como no resto do Cinnamon.
+Terminar sessão, reiniciar e encerrar atuam logo, sem o diálogo de confirmação do Cinnamon, como no Windows. As aplicações abertas são fechadas de forma ordenada pelo gestor de sessão, tal como depois desse diálogo.
 
 ## Executar (Win+R)
 
